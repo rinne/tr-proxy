@@ -2,6 +2,18 @@
 
 All notable changes to `tr-proxy` are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.5] - 2026-12-14
+
+### Security
+
+- **Built with Go 1.27.5**, a security release (2026-12-08) with fixes in `encoding/json`, `mime`, `mime/multipart` and `net/http`. `govulncheck` reported one of them as reached by tr-proxy's code: GO-2026-7052 (CVE-2026-97047). A destination that answers a plain-HTTP request with a very large number of trailers could make the proxy's request forwarding use excessive CPU. Go 1.27.5 and `golang.org/x/net` 0.64.0 fix it, and `govulncheck` reports nothing now. `go.mod` now requires Go 1.27.5, so a build with an older toolchain fails instead of producing a vulnerable binary (the official Go images do not download a newer toolchain).
+- Updated `golang.org/x/net` to 0.65.0, `x/crypto` to 0.61.0, `x/sys` to 0.51.0 and `github.com/coder/websocket` to 1.8.16.
+
+### Changed
+
+- The admin UI's vendored Alpine.js is updated from 3.17.5 to 3.17.6. Its two fixes, for static attributes merged into `x-bind` object bindings and for the expression parser of the separate CSP build, are for features the UI does not use; the update keeps the vendored copy current.
+- CI uses `actions/checkout@v7`.
+
 ## [0.2.4] - 2026-11-24
 
 ### Changed
